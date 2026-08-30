@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const ciBrowser = process.env.CI ? { channel: "chrome" as const } : {};
+
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
@@ -22,8 +24,7 @@ export default defineConfig({
     },
   },
   projects: [
-    { name: "desktop-chromium", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile-chromium", use: { ...devices["Pixel 7"] } },
+    { name: "desktop-chromium", use: { ...devices["Desktop Chrome"], ...ciBrowser } },
+    { name: "mobile-chromium", use: { ...devices["Pixel 7"], ...ciBrowser } },
   ],
 });
-
