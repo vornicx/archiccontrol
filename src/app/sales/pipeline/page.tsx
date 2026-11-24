@@ -60,7 +60,7 @@ export default async function SalesPipelinePage() {
                           <span className={overdue ? styles.overdue : undefined}>{lead.nextActionAt ? when.format(new Date(lead.nextActionAt)) : "Sin fecha"}{overdue ? " · vencida" : ""}</span>
                         </div>
                         <div className={styles.cardFoot}>
-                          <span className={styles.owner} data-owner={lead.owner}>{lead.owner === "antero" ? "Antero" : "Vadim"}</span>
+                          <span className={styles.owner} data-owner={lead.owner}>{"Vadim"}</span>
                           <span className={styles.score}>score {lead.score ?? "—"}</span>
                         </div>
                       </Link>

@@ -12,7 +12,7 @@ export const salesStages = [
 ] as const;
 
 export type SalesStage = (typeof salesStages)[number];
-export type SalesOwner = "antero" | "vadim";
+export type SalesOwner = "vadim";
 
 export const salesStageLabels: Record<SalesStage, string> = {
   found: "Encontrado",
@@ -127,7 +127,7 @@ export type SalesActivity = {
   type: "call" | "message" | "email" | "note" | "stage_change";
   outcome: SalesOutcome | null;
   note: string | null;
-  actor: SalesOwner | "system";
+  actor: SalesOwner | "system" | "former_staff";
   createdAt: string;
 };
 

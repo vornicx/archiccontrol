@@ -75,7 +75,7 @@ export default async function SalesOpportunitiesPage({ searchParams }: { searchP
         </div>
         <select name="owner" defaultValue={owner} aria-label="Filtrar por responsable">
           <option value="">Responsable: todos</option>
-          <option value="antero">Antero</option>
+          
           <option value="vadim">Vadim</option>
         </select>
         <select name="stage" defaultValue={stage} aria-label="Filtrar por etapa">
@@ -115,7 +115,7 @@ export default async function SalesOpportunitiesPage({ searchParams }: { searchP
               </div>
               <div className={styles.cell}>
                 <span className={styles.mobileLabel}>Responsable</span>
-                <span className={styles.owner} data-owner={lead.owner}>{lead.owner === "antero" ? "Antero" : "Vadim"}</span>
+                <span className={styles.owner} data-owner={lead.owner}>{"Vadim"}</span>
               </div>
               <div className={styles.cell}>
                 <span className={styles.mobileLabel}>Contacto</span>

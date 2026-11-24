@@ -107,8 +107,8 @@ export function LeadForm({
           </div>
           <div className={styles.field}>
             <label htmlFor="owner">Responsable del lead</label>
-            <select id="owner" name="owner" defaultValue={lead?.owner ?? "antero"}>
-              <option value="antero">Antero</option>
+            <select id="owner" name="owner" defaultValue={lead?.owner ?? "vadim"}>
+              
               <option value="vadim">Vadim</option>
             </select>
           </div>
@@ -146,8 +146,8 @@ export function LeadForm({
           </div>
           <div className={styles.field}>
             <label htmlFor="nextActionOwner">Quién lo hace</label>
-            <select id="nextActionOwner" name="nextActionOwner" defaultValue={lead?.nextActionOwner ?? "antero"}>
-              <option value="antero">Antero</option>
+            <select id="nextActionOwner" name="nextActionOwner" defaultValue={lead?.nextActionOwner ?? "vadim"}>
+              
               <option value="vadim">Vadim</option>
             </select>
           </div>

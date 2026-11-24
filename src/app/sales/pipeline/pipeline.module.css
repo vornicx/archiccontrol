@@ -220,7 +220,6 @@
   content: "";
 }
 
-.owner[data-owner="antero"]::before { background: var(--crm-owner-antero); }
 .owner[data-owner="vadim"]::before { background: var(--crm-blue); }
 
 .score {

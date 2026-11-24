@@ -96,7 +96,7 @@ export default async function SalesLeadPage({ params }: { params: Promise<{ id: 
         <div className={styles.summaryItem} data-emphasis="true"><span>Valor comercial</span><strong>{commercialValue != null ? money.format(commercialValue) : "—"}</strong></div>
         <div className={styles.summaryItem}><span>Oferta enviada</span><strong>{lead.quotedPrice != null ? money.format(lead.quotedPrice) : "Sin oferta"}</strong></div>
         <div className={styles.summaryItem}><span>Recurrente</span><strong>{lead.maintenanceMonthly != null ? `${money.format(lead.maintenanceMonthly)}/mes` : "—"}</strong></div>
-        <div className={styles.summaryItem}><span>Responsable</span><strong>{lead.owner === "antero" ? "Antero" : "Vadim"}</strong></div>
+        <div className={styles.summaryItem}><span>Responsable</span><strong>{"Vadim"}</strong></div>
         <div className={styles.summaryItem}><span>Siguiente acción</span><strong>{lead.nextActionAt ? timestamp.format(new Date(lead.nextActionAt)) : "Sin fecha"}</strong></div>
       </section>
 
@@ -110,7 +110,7 @@ export default async function SalesLeadPage({ params }: { params: Promise<{ id: 
                   <time>{timestamp.format(new Date(activity.createdAt))}</time>
                   <div>
                     <strong>{activity.outcome ? salesOutcomeLabels[activity.outcome] : activityLabels[activity.type] ?? activity.type}</strong>
-                    <p>{activity.note || `Registrado por ${activity.actor}`}</p>
+                    <p>{activity.note || `Registrado por ${activity.actor === "former_staff" ? "personal anterior" : activity.actor}`}</p>
                   </div>
                 </article>
               ))}
@@ -210,11 +210,11 @@ export default async function SalesLeadPage({ params }: { params: Promise<{ id: 
               <input type="hidden" name="leadId" value={lead.id} />
               <textarea name="nextAction" defaultValue={lead.nextAction ?? ""} placeholder="Ej. llamar, enviar propuesta, preparar demo…" disabled={!persistenceConfigured} />
               <select name="nextActionOwner" defaultValue={lead.nextActionOwner} disabled={!persistenceConfigured} aria-label="Responsable de siguiente acción">
-                <option value="antero">Antero</option><option value="vadim">Vadim</option>
+                <option value="vadim">Vadim</option>
               </select>
               <DateTimePicker name="nextActionAt" initialValue={madridInputValue(lead.nextActionAt)} disabled={!persistenceConfigured} />
               <select name="actor" defaultValue={lead.nextActionOwner} disabled={!persistenceConfigured} aria-label="Quién actualiza la acción">
-                <option value="antero">Actualizado por Antero</option><option value="vadim">Actualizado por Vadim</option>
+                <option value="vadim">Actualizado por Vadim</option>
               </select>
               <button type="submit" disabled={!persistenceConfigured}>Guardar siguiente acción</button>
             </form>
@@ -247,7 +247,7 @@ export default async function SalesLeadPage({ params }: { params: Promise<{ id: 
                   <option value="note">Nota</option><option value="call">Llamada</option><option value="message">Mensaje / WhatsApp</option><option value="email">Correo</option>
                 </select>
                 <select name="actor" defaultValue="vadim" disabled={!persistenceConfigured} aria-label="Autor de actividad">
-                  <option value="vadim">Vadim</option><option value="antero">Antero</option>
+                  <option value="vadim">Vadim</option>
                 </select>
               </div>
               <textarea name="note" required placeholder="Qué pasó, qué dijo el cliente, qué aprendimos…" disabled={!persistenceConfigured} />

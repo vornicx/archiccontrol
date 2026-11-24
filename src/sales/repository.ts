@@ -81,8 +81,8 @@ function mapLead(row: Row): SalesLead {
     socialUrl: nullable(row.social_url),
     prototypeUrl: nullable(row.prototype_url),
     repositoryFullName: nullable(row.repository_full_name),
-    owner: row.owner as SalesOwner,
-    nextActionOwner: row.next_action_owner as SalesOwner,
+    owner: "vadim",
+    nextActionOwner: "vadim",
     nextAction: nullable(row.next_action),
     nextActionAt: row.next_action_at == null ? null : asIso(row.next_action_at),
     lastContactAt: row.last_contact_at == null ? null : asIso(row.last_contact_at),
@@ -126,7 +126,7 @@ function mapActivity(row: Row): SalesActivity {
     type: row.type as SalesActivity["type"],
     outcome: row.outcome == null ? null : row.outcome as SalesOutcome,
     note: nullable(row.note),
-    actor: row.actor as SalesActivity["actor"],
+    actor: row.actor === "vadim" || row.actor === "system" ? row.actor : "former_staff",
     createdAt: asIso(row.created_at),
   };
 }
@@ -302,12 +302,12 @@ export async function updateSalesPipelineStage(input: { key: SalesStage; label: 
 
 function outcomePlan(outcome: SalesOutcome): { stage: SalesStage; nextAction: string | null; nextOwner: SalesOwner; delayHours: number | null } {
   switch (outcome) {
-    case "no_answer": return { stage: "contacted", nextAction: "Volver a llamar", nextOwner: "antero", delayHours: 24 };
-    case "call_later": return { stage: "contacted", nextAction: "Llamar de nuevo", nextOwner: "antero", delayHours: 24 };
-    case "interested": return { stage: "interested", nextAction: "Enviar el siguiente paso y concretar necesidad", nextOwner: "antero", delayHours: 4 };
+    case "no_answer": return { stage: "contacted", nextAction: "Volver a llamar", nextOwner: "vadim", delayHours: 24 };
+    case "call_later": return { stage: "contacted", nextAction: "Llamar de nuevo", nextOwner: "vadim", delayHours: 24 };
+    case "interested": return { stage: "interested", nextAction: "Enviar el siguiente paso y concretar necesidad", nextOwner: "vadim", delayHours: 4 };
     case "wants_proposal": return { stage: "proposal", nextAction: "Preparar y enviar propuesta", nextOwner: "vadim", delayHours: 8 };
-    case "meeting": return { stage: "meeting", nextAction: "Preparar reunión", nextOwner: "antero", delayHours: 24 };
-    case "not_interested": return { stage: "lost", nextAction: null, nextOwner: "antero", delayHours: null };
+    case "meeting": return { stage: "meeting", nextAction: "Preparar reunión", nextOwner: "vadim", delayHours: 24 };
+    case "not_interested": return { stage: "lost", nextAction: null, nextOwner: "vadim", delayHours: null };
     case "won": return { stage: "won", nextAction: "Crear handoff de delivery", nextOwner: "vadim", delayHours: 1 };
   }
 }
@@ -316,7 +316,7 @@ export async function recordSalesOutcome(input: { leadId: string; outcome: Sales
   if (!hasDatabase()) throw new Error("Sales persistence is not configured");
   const plan = outcomePlan(input.outcome);
   const nextAt = plan.delayHours == null ? null : new Date(Date.now() + plan.delayHours * 60 * 60 * 1000).toISOString();
-  const actor = input.actor ?? "antero";
+  const actor = input.actor ?? "vadim";
   await db().query(`
     with updated as (
       update sales_leads

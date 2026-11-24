@@ -38,7 +38,7 @@ function numberValue(formData: FormData, key: string): number | null {
 
 function ownerValue(formData: FormData, key: string, fallback: SalesOwner): SalesOwner {
   const value = text(formData, key);
-  return value === "vadim" || value === "antero" ? value : fallback;
+  return value === "vadim" ? value : fallback;
 }
 
 function stageValue(formData: FormData, fallback: SalesStage): SalesStage {
@@ -103,8 +103,8 @@ function readLeadInput(formData: FormData, fallback?: { stage: SalesStage; owner
     socialUrl: text(formData, "socialUrl"),
     prototypeUrl: text(formData, "prototypeUrl"),
     repositoryFullName: text(formData, "repositoryFullName"),
-    owner: ownerValue(formData, "owner", fallback?.owner ?? "antero"),
-    nextActionOwner: ownerValue(formData, "nextActionOwner", fallback?.nextActionOwner ?? "antero"),
+    owner: ownerValue(formData, "owner", fallback?.owner ?? "vadim"),
+    nextActionOwner: ownerValue(formData, "nextActionOwner", fallback?.nextActionOwner ?? "vadim"),
     nextAction: text(formData, "nextAction"),
     nextActionAt: madridLocalToIso(text(formData, "nextActionAt")),
     notes: text(formData, "notes"),
@@ -173,7 +173,7 @@ export async function updateNextActionAction(formData: FormData): Promise<void> 
   await updateSalesNextAction({
     leadId,
     nextAction: text(formData, "nextAction"),
-    nextActionOwner: ownerValue(formData, "nextActionOwner", "antero"),
+    nextActionOwner: ownerValue(formData, "nextActionOwner", "vadim"),
     nextActionAt: madridLocalToIso(text(formData, "nextActionAt")),
     actor: ownerValue(formData, "actor", "vadim"),
   });
@@ -268,6 +268,6 @@ export async function recordOutcomeAction(formData: FormData): Promise<void> {
   const outcome = String(formData.get("outcome") ?? "").trim() as SalesOutcome;
   const noteValue = String(formData.get("note") ?? "").trim();
   if (!leadId || !salesOutcomes.includes(outcome)) return;
-  await recordSalesOutcome({ leadId, outcome, note: noteValue || null, actor: "antero" });
+  await recordSalesOutcome({ leadId, outcome, note: noteValue || null, actor: "vadim" });
   revalidateSales(leadId);
 }

@@ -75,7 +75,7 @@ export default async function SalesDashboardPage() {
                 <Link href={`/sales/leads/${lead.id}`} className={styles.queueItem} key={lead.id}>
                   <span className={`${styles.statusDot} ${isOverdue ? styles.statusOverdue : ""}`} aria-hidden="true" />
                   <div className={styles.queueMain}><strong>{lead.name}</strong><span>{lead.city || "—"} · {stageMap.get(lead.stage)?.label ?? lead.stage}</span></div>
-                  <div className={styles.queueMeta}><strong>{lead.nextActionOwner === "antero" ? "Antero" : "Vadim"}</strong><span>{lead.quotedPrice != null ? money.format(lead.quotedPrice) : lead.estimatedValue != null ? `~${money.format(lead.estimatedValue)}` : "Sin valor"}</span></div>
+                  <div className={styles.queueMeta}><strong>{"Vadim"}</strong><span>{lead.quotedPrice != null ? money.format(lead.quotedPrice) : lead.estimatedValue != null ? `~${money.format(lead.estimatedValue)}` : "Sin valor"}</span></div>
                   <div className={styles.queueAction}><strong>{lead.nextAction}</strong><span className={isOverdue ? styles.danger : undefined}>{lead.nextActionAt ? when.format(new Date(lead.nextActionAt)) : "Sin fecha"}{isOverdue ? " · vencida" : ""}</span></div>
                   <span className={styles.chevron} aria-hidden="true">›</span>
                 </Link>

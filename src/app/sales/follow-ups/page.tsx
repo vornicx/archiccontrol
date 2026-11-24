@@ -11,7 +11,7 @@ function FollowupList({ leads, stageLabels }: { leads: SalesLead[]; stageLabels:
       {leads.map((lead) => (
         <Link className="sales-task" href={`/sales/leads/${lead.id}`} key={lead.id}>
           <span className="sales-rank">→</span>
-          <div><span className="sales-badge" data-stage={lead.stage}>{stageLabels.get(lead.stage) ?? lead.stage}</span><h3>{lead.name}</h3><p>{lead.nextActionOwner === "antero" ? "Antero" : "Vadim"} · {lead.city || "—"}</p></div>
+          <div><span className="sales-badge" data-stage={lead.stage}>{stageLabels.get(lead.stage) ?? lead.stage}</span><h3>{lead.name}</h3><p>{"Vadim"} · {lead.city || "—"}</p></div>
           <div className="sales-next"><strong>{lead.nextAction}</strong><span>{lead.nextActionAt ? fullDate.format(new Date(lead.nextActionAt)) : "Sin fecha"}</span></div>
           <span className="sales-score">{lead.score ?? "—"}</span>
         </Link>
